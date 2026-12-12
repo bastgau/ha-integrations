@@ -6,49 +6,41 @@
   <title>Home Assistant integrations by bastgau</title>
   <meta name="description" content="Home Assistant custom integrations and Lovelace cards maintained by bastgau, plus the forks kept in sync.">
   <style>
-    code { font-size: .875em; padding: .1em .3em; border-radius: .25rem; background: var(--card); }
     :root { color-scheme: light dark; --accent: #0288d1; --border: #8883; --muted: #777; --card: #8881; }
     * { box-sizing: border-box; }
     body { font: 16px/1.5 system-ui, sans-serif; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; overflow-wrap: anywhere; }
     h1 { margin: 0 0 .25rem; font-size: clamp(1.5rem, 5vw, 2.25rem); }
     h2 { margin: 2.5rem 0 1rem; border-bottom: 2px solid var(--accent); padding-bottom: .25rem; font-size: clamp(1.15rem, 3.5vw, 1.5rem); }
     p.lead { color: var(--muted); margin: 0; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { white-space: nowrap; }
-    td.nowrap { white-space: nowrap; }
-    .name { display: flex; align-items: center; gap: .75rem; }
-    .name img { width: 2.5rem; height: 2.5rem; flex: none; object-fit: contain; border-radius: .5rem; }
+    code { font-size: .875em; padding: .1em .3em; border-radius: .25rem; background: var(--card); }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    footer { margin-top: 3rem; font-size: .875rem; color: var(--muted); }
 
-    @media (max-width: 48rem) {
-      body { padding: 1rem .75rem; }
-      table, tbody, tr, td { display: block; width: 100%; }
-      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      tr { margin-bottom: .75rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); }
-      td, td.nowrap { padding: .35rem 0; border: 0; white-space: normal; }
-      td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-      td.title { font-weight: 600; }
-      td.title::before { display: none; }
-    }
-    .badge { display: inline-block; margin-left: .25rem; padding: 0 .5rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.5; vertical-align: middle; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+    details > .grid { margin-top: 1rem; }
+    .card { display: flex; flex-direction: column; gap: .75rem; padding: 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); }
+    .card p { margin: 0; }
+    .card h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .card-head { display: flex; align-items: center; gap: .75rem; }
+    .card-head img { width: 3rem; height: 3rem; flex: none; object-fit: contain; border-radius: .5rem; }
+    .meta { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: 0; }
+    .meta dt { align-self: center; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .meta dd { margin: 0; }
+    .diff .cat { margin: .75rem 0 .25rem; font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .diff .cat:first-child { margin-top: 0; }
+    .diff ul { margin: 0; padding: 0; list-style: none; }
+    .diff li + li { margin-top: .25rem; }
+    .diff > ul:not(:first-child) { margin-top: .5rem; }
+
+    .badge { display: inline-block; margin-top: .25rem; padding: 0 .5rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.5; }
     .badge:hover { text-decoration: none; opacity: .85; }
+    footer .badge { margin-top: 0; }
     summary { cursor: pointer; list-style: none; }
     summary::-webkit-details-marker { display: none; }
     summary h2 { display: block; }
     summary h2::before { content: "\25B8"; display: inline-block; width: 1.25em; color: var(--accent); }
     details[open] > summary h2::before { content: "\25BE"; }
-    td ul { margin: .15rem 0 .5rem; padding-left: 0; list-style: none; }
-    td li + li { margin-top: .25rem; }
-    td ul:last-child { margin-bottom: 0; }
-    td .cat { display: block; margin-top: .6rem; font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-    td .cat::before { content: "Differences \2022  "; }
-    td .cat:first-child { margin-top: 0; }
-    @media (max-width: 48rem) {
-      td[data-label="Differences"]::before { display: none; }
-    }
+    footer { margin-top: 3rem; font-size: .875rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -56,49 +48,138 @@
   <p class="lead">Custom integrations maintained by <a href="https://github.com/bastgau">bastgau</a>, and the forks of other Home Assistant projects kept alongside them.</p>
 
   <h2>Integrations</h2>
-  <table>
-      <thead><tr><th>Integration</th><th>Latest version</th><th>Last release published</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-pi-hole-v6.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-pi-hole-v6">bastgau/ha-pi-hole-v6</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-pi-hole-v6/releases/tag/v1.24.0">v1.24.0</a></td><td class="nowrap" data-label="Last release published">2026-12-12</td><td data-label="Description">Restores compatibility with Pi-hole v6 when Home Assistant's built-in integration can no longer communicate with its API. Also adds extra features not available in the built-in integration.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-custom-universal-media-player.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-custom-universal-media-player">bastgau/ha-custom-universal-media-player</a> <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-custom-universal-media-player&category=integration" title="Available in the default HACS catalog">HACS</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-custom-universal-media-player/releases/tag/v1.11.0">v1.11.0</a></td><td class="nowrap" data-label="Last release published">2026-12-11</td><td data-label="Description">Combines multiple media player entities into a single, unified media player. Unlike Home Assistant's built-in Universal Media Player, it lets you customize all player attributes and configure everything directly from the UI, without editing YAML.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-cup-component.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-cup-component">bastgau/ha-cup-component</a> <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-cup-component&category=integration" title="Available in the default HACS catalog">HACS</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-cup-component/releases/tag/v1.7.0">v1.7.0</a></td><td class="nowrap" data-label="Last release published">2026-12-12</td><td data-label="Description">Monitors Docker containers managed by Cup and reports available updates directly in Home Assistant. Helps you keep your homelab up to date and secure.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-globe-radio.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-globe-radio">bastgau/ha-globe-radio</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-globe-radio/releases/tag/v1.2.0">v1.2.0</a></td><td class="nowrap" data-label="Last release published">2026-12-06</td><td data-label="Description">Plays internet radio stations through Music Assistant from Home Assistant. Displays each station's name and logo, even on media players that do not support station artwork or metadata.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-clouding.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-clouding">bastgau/ha-clouding</a> <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-clouding&category=integration" title="Available in the default HACS catalog">HACS</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-clouding/releases/tag/v1.8.1">v1.8.1</a></td><td class="nowrap" data-label="Last release published">2026-10-26</td><td data-label="Description">Manages and monitors your Clouding.io cloud instances directly from Home Assistant. Tracks the cost of your cloud services and sends notifications when needed, helping you keep an eye on your cloud spending.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-betaseries.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-betaseries">bastgau/ha-betaseries</a> <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-betaseries&category=integration" title="Available in the default HACS catalog">HACS</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-betaseries/releases/tag/v1.7.0">v1.7.0</a></td><td class="nowrap" data-label="Last release published">2026-12-12</td><td data-label="Description">Connects your BetaSeries account to Home Assistant and provides a Lovelace card to track your TV shows. Keep track of watched episodes and discover new episodes and seasons.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-device-link-tools.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-device-link-tools">bastgau/ha-device-link-tools</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-device-link-tools/releases/tag/v1.6.0">v1.6.0</a></td><td class="nowrap" data-label="Last release published">2026-11-05</td><td data-label="Description">Assigns existing Home Assistant entities to devices, even when they could not be linked during their creation. Assignments are saved and automatically restored after Home Assistant restarts or reloads.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-movie-showtimes.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-movie-showtimes">bastgau/ha-movie-showtimes</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-movie-showtimes/releases/tag/v1.1.0">v1.1.0</a></td><td class="nowrap" data-label="Last release published">2026-12-12</td><td data-label="Description">Displays movie showtimes for cinemas in your area as Home Assistant sensors, making upcoming screenings easy to access from your dashboards and automations.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-free-mobile.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-free-mobile">bastgau/ha-free-mobile</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-free-mobile/releases/tag/v1.0.0">v1.0.0</a></td><td class="nowrap" data-label="Last release published">2026-12-12</td><td data-label="Description">Sends SMS messages using your Free Mobile subscriptions. Unlike Home Assistant's built-in integration, this integration creates dedicated notify entities and lets you configure your account directly from the UI.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-calendar-nevermiss.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-calendar-nevermiss">bastgau/ha-calendar-nevermiss</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-calendar-nevermiss/releases/tag/v1.0.0">v1.0.0</a></td><td class="nowrap" data-label="Last release published">2026-12-12</td><td data-label="Description">Sends Home Assistant notifications for upcoming calendar events. Notifications are retried when delivery fails, and missed events are reported after Home Assistant comes back online.</td></tr>
-        <tr><td class="title" data-label="Integration"><span class="name"><img src="assets/icons/ha-kv-store.png" alt="" width="40" height="40" loading="lazy"><span><a href="https://github.com/bastgau/ha-kv-store">bastgau/ha-kv-store</a></span></span></td><td class="nowrap" data-label="Latest version"><a href="https://github.com/bastgau/ha-kv-store/releases/tag/v1.0.0">v1.0.0</a></td><td class="nowrap" data-label="Last release published">2026-12-11</td><td data-label="Description">Stores persistent key/value data in Home Assistant. Values can be read and updated through actions, with optional automatic expiration (TTL). A simple way to store temporary data without creating dedicated helpers or sensors.</td></tr>
-      </tbody>
-    </table>
+  <div class="grid">
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-pi-hole-v6.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-pi-hole-v6">bastgau/ha-pi-hole-v6</a></h3></div></div>
+        <p>Restores compatibility with Pi-hole v6 when Home Assistant's built-in integration can no longer communicate with its API. Also adds extra features not available in the built-in integration.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-pi-hole-v6/releases/tag/v1.24.0">v1.24.0</a></dd><dt>Last release published</dt><dd>2026-12-12</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-custom-universal-media-player.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-custom-universal-media-player">bastgau/ha-custom-universal-media-player</a></h3>
+          <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-custom-universal-media-player&category=integration" title="Available in the default HACS catalog">HACS</a></div></div>
+        <p>Combines multiple media player entities into a single, unified media player. Unlike Home Assistant's built-in Universal Media Player, it lets you customize all player attributes and configure everything directly from the UI, without editing YAML.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-custom-universal-media-player/releases/tag/v1.11.0">v1.11.0</a></dd><dt>Last release published</dt><dd>2026-12-11</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-cup-component.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-cup-component">bastgau/ha-cup-component</a></h3>
+          <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-cup-component&category=integration" title="Available in the default HACS catalog">HACS</a></div></div>
+        <p>Monitors Docker containers managed by Cup and reports available updates directly in Home Assistant. Helps you keep your homelab up to date and secure.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-cup-component/releases/tag/v1.7.0">v1.7.0</a></dd><dt>Last release published</dt><dd>2026-12-12</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-globe-radio.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-globe-radio">bastgau/ha-globe-radio</a></h3></div></div>
+        <p>Plays internet radio stations through Music Assistant from Home Assistant. Displays each station's name and logo, even on media players that do not support station artwork or metadata.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-globe-radio/releases/tag/v1.2.0">v1.2.0</a></dd><dt>Last release published</dt><dd>2026-12-06</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-clouding.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-clouding">bastgau/ha-clouding</a></h3>
+          <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-clouding&category=integration" title="Available in the default HACS catalog">HACS</a></div></div>
+        <p>Manages and monitors your Clouding.io cloud instances directly from Home Assistant. Tracks the cost of your cloud services and sends notifications when needed, helping you keep an eye on your cloud spending.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-clouding/releases/tag/v1.8.1">v1.8.1</a></dd><dt>Last release published</dt><dd>2026-10-26</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-betaseries.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-betaseries">bastgau/ha-betaseries</a></h3>
+          <a class="badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-betaseries&category=integration" title="Available in the default HACS catalog">HACS</a></div></div>
+        <p>Connects your BetaSeries account to Home Assistant and provides a Lovelace card to track your TV shows. Keep track of watched episodes and discover new episodes and seasons.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-betaseries/releases/tag/v1.7.0">v1.7.0</a></dd><dt>Last release published</dt><dd>2026-12-12</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-device-link-tools.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-device-link-tools">bastgau/ha-device-link-tools</a></h3></div></div>
+        <p>Assigns existing Home Assistant entities to devices, even when they could not be linked during their creation. Assignments are saved and automatically restored after Home Assistant restarts or reloads.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-device-link-tools/releases/tag/v1.6.0">v1.6.0</a></dd><dt>Last release published</dt><dd>2026-11-05</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-movie-showtimes.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-movie-showtimes">bastgau/ha-movie-showtimes</a></h3></div></div>
+        <p>Displays movie showtimes for cinemas in your area as Home Assistant sensors, making upcoming screenings easy to access from your dashboards and automations.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-movie-showtimes/releases/tag/v1.1.0">v1.1.0</a></dd><dt>Last release published</dt><dd>2026-12-12</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-free-mobile.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-free-mobile">bastgau/ha-free-mobile</a></h3></div></div>
+        <p>Sends SMS messages using your Free Mobile subscriptions. Unlike Home Assistant's built-in integration, this integration creates dedicated notify entities and lets you configure your account directly from the UI.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-free-mobile/releases/tag/v1.0.0">v1.0.0</a></dd><dt>Last release published</dt><dd>2026-12-12</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-calendar-nevermiss.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-calendar-nevermiss">bastgau/ha-calendar-nevermiss</a></h3></div></div>
+        <p>Sends Home Assistant notifications for upcoming calendar events. Notifications are retried when delivery fails, and missed events are reported after Home Assistant comes back online.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-calendar-nevermiss/releases/tag/v1.0.0">v1.0.0</a></dd><dt>Last release published</dt><dd>2026-12-12</dd></dl>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/icons/ha-kv-store.png" alt="" width="48" height="48" loading="lazy"><div><h3><a href="https://github.com/bastgau/ha-kv-store">bastgau/ha-kv-store</a></h3></div></div>
+        <p>Stores persistent key/value data in Home Assistant. Values can be read and updated through actions, with optional automatic expiration (TTL). A simple way to store temporary data without creating dedicated helpers or sensors.</p>
+        <dl class="meta"><dt>Latest version</dt><dd><a href="https://github.com/bastgau/ha-kv-store/releases/tag/v1.0.0">v1.0.0</a></dd><dt>Last release published</dt><dd>2026-12-11</dd></dl>
+      </article>
+    </div>
 
   <details>
     <summary><h2>Forked integrations (6)</h2></summary>
-    <table>
-      <thead><tr><th>Fork</th><th>Original author</th><th>Upstream</th><th>Branch</th><th>Description</th><th>Differences</th></tr></thead>
-      <tbody>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/ha-feedparser">bastgau/ha-feedparser</a></td><td data-label="Original author"><a href="https://github.com/custom-components">Custom components for Home Assistant</a></td><td data-label="Upstream"><a href="https://github.com/custom-components/feedparser">custom-components/feedparser</a></td><td data-label="Branch"><code>develop</code></td><td data-label="Description">Turns RSS and Atom feeds into Home Assistant sensors.</td><td data-label="Differences"><strong class="cat">Configuration</strong><ul><li>Set up each feed from the Home Assistant UI, with one entry per feed.</li><li>Use a different User-Agent for each feed.</li><li>Runs as <code>rss_feedparser</code>.</li></ul><strong class="cat">Features</strong><ul><li>Shows the images that feeds provide as media content.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/ha-cudy-router">bastgau/ha-cudy-router</a></td><td data-label="Original author"><a href="https://github.com/usersaynoso">Chris Taylor-Guest</a></td><td data-label="Upstream"><a href="https://github.com/usersaynoso/ha-cudy-router">usersaynoso/ha-cudy-router</a></td><td data-label="Branch"><code>feat/v1.3.39-forked</code></td><td data-label="Description">Integration for Cudy routers with local sensors, controls, mesh/client devices, SMS, VPN, WAN, and HACS support.</td><td data-label="Differences"><strong class="cat">Compatibility</strong><ul><li>Stops using the deprecated device registry APIs, to stay compatible with recent Home Assistant versions.</li></ul><strong class="cat">Reliability</strong><ul><li>Keeps the recorder history light by excluding the noisy attributes of device tracker entities.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-ha-idfm">bastgau/forked-ha-idfm</a></td><td data-label="Original author"><a href="https://github.com/droso-hass">droso-hass (organization)</a></td><td data-label="Upstream"><a href="https://github.com/droso-hass/idfm">droso-hass/idfm</a></td><td data-label="Branch"><code>main-forked</code></td><td data-label="Description">Custom integration for Île-de-France Mobilités.</td><td data-label="Differences"><strong class="cat">Compatibility</strong><ul><li>Keeps working after the PRIM timestamp format change.</li></ul><strong class="cat">Reliability</strong><ul><li>Logs the real error when an update fails, which makes problems easier to diagnose.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-ha-atmofrance">bastgau/forked-ha-atmofrance</a></td><td data-label="Original author"><a href="https://github.com/sebcaps">sebcaps</a></td><td data-label="Upstream"><a href="https://github.com/sebcaps/atmofrance">sebcaps/atmofrance</a></td><td data-label="Branch"><code>feat/forked-main</code></td><td data-label="Description">Home Assistant integration that provides air quality for French cities.</td><td data-label="Differences"><strong class="cat">Reliability</strong><ul><li>Removes the Home Assistant logs written by the API client and the sensors.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-ha-braava-240-ble">bastgau/forked-ha-braava-240-ble</a></td><td data-label="Original author"><a href="https://github.com/mtheli">Martin</a></td><td data-label="Upstream"><a href="https://github.com/mtheli/braava_240_ble">mtheli/braava_240_ble</a></td><td data-label="Branch"><code>forked-main</code></td><td data-label="Description">Controls the iRobot Braava Jet 240 mopping robot via Bluetooth Low Energy. Fully local, no cloud or iRobot account required.</td><td data-label="Differences"><strong class="cat">Reliability</strong><ul><li>No longer raises an alert when the robot is unreachable.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-ha-xiaomi-cloud-map-extractor">bastgau/forked-ha-xiaomi-cloud-map-extractor</a></td><td data-label="Original author"><a href="https://github.com/PiotrMachowski">Piotr Machowski</a></td><td data-label="Upstream"><a href="https://github.com/PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor">PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor</a></td><td data-label="Branch"><code>claude/b108gl-path-experiment</code></td><td data-label="Description">Live view of a map for Xiaomi (Roborock/Viomi/Roidmi/Dreame) vacuums, without rooting.</td><td data-label="Differences"><strong class="cat">Compatibility</strong><ul><li>Supports the <code>xiaomi.vacuum.b108gl</code> vacuum, with a map that refreshes correctly.</li></ul><strong class="cat">Features</strong><ul><li>Draws the cleaning path, the vacuum position and the charger orientation on the map.</li><li>Reports the room where the vacuum currently is.</li></ul><strong class="cat">Reliability</strong><ul><li>Avoids blocking Home Assistant when reading timezone files.</li><li>Silences a python-miio mapping warning.</li></ul><ul><li>Built on the upstream <code>dev_extracted_libraries</code> branch.</li></ul></td></tr>
-      </tbody>
-    </table>
+    <div class="grid">
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/ha-feedparser">bastgau/ha-feedparser</a></h3>
+          <p>Turns RSS and Atom feeds into Home Assistant sensors.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/custom-components">Custom components for Home Assistant</a></dd><dt>Upstream</dt><dd><a href="https://github.com/custom-components/feedparser">custom-components/feedparser</a></dd><dt>Branch</dt><dd><code>develop</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Configuration</h4><ul><li>Set up each feed from the Home Assistant UI, with one entry per feed.</li><li>Use a different User-Agent for each feed.</li><li>Runs as <code>rss_feedparser</code>.</li></ul><h4 class="cat">Differences • Features</h4><ul><li>Shows the images that feeds provide as media content.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/ha-cudy-router">bastgau/ha-cudy-router</a></h3>
+          <p>Integration for Cudy routers with local sensors, controls, mesh/client devices, SMS, VPN, WAN, and HACS support.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/usersaynoso">Chris Taylor-Guest</a></dd><dt>Upstream</dt><dd><a href="https://github.com/usersaynoso/ha-cudy-router">usersaynoso/ha-cudy-router</a></dd><dt>Branch</dt><dd><code>feat/v1.3.39-forked</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Compatibility</h4><ul><li>Stops using the deprecated device registry APIs, to stay compatible with recent Home Assistant versions.</li></ul><h4 class="cat">Differences • Reliability</h4><ul><li>Keeps the recorder history light by excluding the noisy attributes of device tracker entities.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/forked-ha-idfm">bastgau/forked-ha-idfm</a></h3>
+          <p>Custom integration for Île-de-France Mobilités.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/droso-hass">droso-hass (organization)</a></dd><dt>Upstream</dt><dd><a href="https://github.com/droso-hass/idfm">droso-hass/idfm</a></dd><dt>Branch</dt><dd><code>main-forked</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Compatibility</h4><ul><li>Keeps working after the PRIM timestamp format change.</li></ul><h4 class="cat">Differences • Reliability</h4><ul><li>Logs the real error when an update fails, which makes problems easier to diagnose.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/forked-ha-atmofrance">bastgau/forked-ha-atmofrance</a></h3>
+          <p>Home Assistant integration that provides air quality for French cities.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/sebcaps">sebcaps</a></dd><dt>Upstream</dt><dd><a href="https://github.com/sebcaps/atmofrance">sebcaps/atmofrance</a></dd><dt>Branch</dt><dd><code>feat/forked-main</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Reliability</h4><ul><li>Removes the Home Assistant logs written by the API client and the sensors.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/forked-ha-braava-240-ble">bastgau/forked-ha-braava-240-ble</a></h3>
+          <p>Controls the iRobot Braava Jet 240 mopping robot via Bluetooth Low Energy. Fully local, no cloud or iRobot account required.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/mtheli">Martin</a></dd><dt>Upstream</dt><dd><a href="https://github.com/mtheli/braava_240_ble">mtheli/braava_240_ble</a></dd><dt>Branch</dt><dd><code>forked-main</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Reliability</h4><ul><li>No longer raises an alert when the robot is unreachable.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/forked-ha-xiaomi-cloud-map-extractor">bastgau/forked-ha-xiaomi-cloud-map-extractor</a></h3>
+          <p>Live view of a map for Xiaomi (Roborock/Viomi/Roidmi/Dreame) vacuums, without rooting.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/PiotrMachowski">Piotr Machowski</a></dd><dt>Upstream</dt><dd><a href="https://github.com/PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor">PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor</a></dd><dt>Branch</dt><dd><code>claude/b108gl-path-experiment</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Compatibility</h4><ul><li>Supports the <code>xiaomi.vacuum.b108gl</code> vacuum, with a map that refreshes correctly.</li></ul><h4 class="cat">Differences • Features</h4><ul><li>Draws the cleaning path, the vacuum position and the charger orientation on the map.</li><li>Reports the room where the vacuum currently is.</li></ul><h4 class="cat">Differences • Reliability</h4><ul><li>Avoids blocking Home Assistant when reading timezone files.</li><li>Silences a python-miio mapping warning.</li></ul><ul><li>Built on the upstream <code>dev_extracted_libraries</code> branch.</li></ul></div>
+        </article>
+    </div>
   </details>
 
   <details>
     <summary><h2>Forked Lovelace cards (4)</h2></summary>
-    <table>
-      <thead><tr><th>Fork</th><th>Original author</th><th>Upstream</th><th>Branch</th><th>Description</th><th>Differences</th></tr></thead>
-      <tbody>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-freebox-ha-card">bastgau/forked-freebox-ha-card</a></td><td data-label="Original author"><a href="https://github.com/KroFR">KroFR</a></td><td data-label="Upstream"><a href="https://github.com/KroFR/freebox-ha-card">KroFR/freebox-ha-card</a></td><td data-label="Branch"><code>main-forked</code></td><td data-label="Description">Responsive Lovelace card for Freebox, with bandwidth, system, hardware, telephony and device tracking.</td><td data-label="Differences"><strong class="cat">Information</strong><ul><li>Adds a card for Cudy routers, to display the router on your dashboard.</li></ul><strong class="cat">Customization</strong><ul><li>Discovers the entities of the router from its device in the <code>cudy_router</code> integration.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-ha-appliance-electromenager-cards">bastgau/forked-ha-appliance-electromenager-cards</a></td><td data-label="Original author"><a href="https://github.com/skyrotter">skyrotter</a></td><td data-label="Upstream"><a href="https://github.com/skyrotter/ha-appliance-electromenager-cards">skyrotter/ha-appliance-electromenager-cards</a></td><td data-label="Branch"><code>feature/forked-cards-clean</code></td><td data-label="Description">65 animated Lovelace cards for appliances and energy, with live status, power, energy and cost.</td><td data-label="Differences"><strong class="cat">Information</strong><ul><li>AV receiver: shows On instead of Playing.</li><li>TV box: shows the volume of a media player entity.</li><li>Adds cards for a mini PC, a TV and Hue Sync.</li></ul><strong class="cat">Interactions</strong><ul><li>TV box: mute with a click on the volume tile, and open the media player popup from a Remote tile.</li><li>Smart plug: choose the Simple Timer duration with a slider, and see when it ends.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/vacuum-card">bastgau/vacuum-card</a></td><td data-label="Original author"><a href="https://github.com/denysdovhan">Denys Dovhan</a></td><td data-label="Upstream"><a href="https://github.com/denysdovhan/vacuum-card">denysdovhan/vacuum-card</a></td><td data-label="Branch"><code>claude/fan-speed-multilingual-6klfvb</code></td><td data-label="Description">Vacuum cleaner card for the Lovelace UI.</td><td data-label="Differences"><strong class="cat">Information</strong><ul><li>Shows translated labels for the <code>basic</code> and <code>full_speed</code> fan speeds, in every supported language.</li></ul></td></tr>
-        <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/feedparser-rss-news-card">bastgau/feedparser-rss-news-card</a></td><td data-label="Original author"><a href="https://github.com/xorinzor">Jorin Vermeulen</a></td><td data-label="Upstream"><a href="https://github.com/xorinzor/feedparser-rss-news-card">xorinzor/feedparser-rss-news-card</a></td><td data-label="Branch"><code>claude/adoring-brahmagupta-r7kd8v</code></td><td data-label="Description">RSS newsfeed reader card with support for multiple Feedparser sensors.</td><td data-label="Differences"><strong class="cat">Appearance</strong><ul><li>Shows the site of each article as a coloured badge.</li><li>Available in French.</li></ul><strong class="cat">Customization</strong><ul><li>Limits how much of each description is shown.</li><li>Sets a fallback image for articles without one.</li><li>Reads articles oldest first.</li></ul><strong class="cat">Information</strong><ul><li>Finds the article images that the integration misses.</li><li>Shows the unread count next to the toggle that hides opened articles.</li></ul><strong class="cat">Interactions</strong><ul><li>Dismisses an article without opening it, and undoes the dismissal.</li><li>Marks the whole feed as read.</li></ul></td></tr>
-      </tbody>
-    </table>
+    <div class="grid">
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/forked-freebox-ha-card">bastgau/forked-freebox-ha-card</a></h3>
+          <p>Responsive Lovelace card for Freebox, with bandwidth, system, hardware, telephony and device tracking.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/KroFR">KroFR</a></dd><dt>Upstream</dt><dd><a href="https://github.com/KroFR/freebox-ha-card">KroFR/freebox-ha-card</a></dd><dt>Branch</dt><dd><code>main-forked</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Information</h4><ul><li>Adds a card for Cudy routers, to display the router on your dashboard.</li></ul><h4 class="cat">Differences • Customization</h4><ul><li>Discovers the entities of the router from its device in the <code>cudy_router</code> integration.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/forked-ha-appliance-electromenager-cards">bastgau/forked-ha-appliance-electromenager-cards</a></h3>
+          <p>65 animated Lovelace cards for appliances and energy, with live status, power, energy and cost.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/skyrotter">skyrotter</a></dd><dt>Upstream</dt><dd><a href="https://github.com/skyrotter/ha-appliance-electromenager-cards">skyrotter/ha-appliance-electromenager-cards</a></dd><dt>Branch</dt><dd><code>feature/forked-cards-clean</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Information</h4><ul><li>AV receiver: shows On instead of Playing.</li><li>TV box: shows the volume of a media player entity.</li><li>Adds cards for a mini PC, a TV and Hue Sync.</li></ul><h4 class="cat">Differences • Interactions</h4><ul><li>TV box: mute with a click on the volume tile, and open the media player popup from a Remote tile.</li><li>Smart plug: choose the Simple Timer duration with a slider, and see when it ends.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/vacuum-card">bastgau/vacuum-card</a></h3>
+          <p>Vacuum cleaner card for the Lovelace UI.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/denysdovhan">Denys Dovhan</a></dd><dt>Upstream</dt><dd><a href="https://github.com/denysdovhan/vacuum-card">denysdovhan/vacuum-card</a></dd><dt>Branch</dt><dd><code>claude/fan-speed-multilingual-6klfvb</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Information</h4><ul><li>Shows translated labels for the <code>basic</code> and <code>full_speed</code> fan speeds, in every supported language.</li></ul></div>
+        </article>
+      <article class="card">
+          <h3><a href="https://github.com/bastgau/feedparser-rss-news-card">bastgau/feedparser-rss-news-card</a></h3>
+          <p>RSS newsfeed reader card with support for multiple Feedparser sensors.</p>
+          <dl class="meta"><dt>Original author</dt><dd><a href="https://github.com/xorinzor">Jorin Vermeulen</a></dd><dt>Upstream</dt><dd><a href="https://github.com/xorinzor/feedparser-rss-news-card">xorinzor/feedparser-rss-news-card</a></dd><dt>Branch</dt><dd><code>claude/adoring-brahmagupta-r7kd8v</code></dd></dl>
+          <div class="diff"><h4 class="cat">Differences • Appearance</h4><ul><li>Shows the site of each article as a coloured badge.</li><li>Available in French.</li></ul><h4 class="cat">Differences • Customization</h4><ul><li>Limits how much of each description is shown.</li><li>Sets a fallback image for articles without one.</li><li>Reads articles oldest first.</li></ul><h4 class="cat">Differences • Information</h4><ul><li>Finds the article images that the integration misses.</li><li>Shows the unread count next to the toggle that hides opened articles.</li></ul><h4 class="cat">Differences • Interactions</h4><ul><li>Dismisses an article without opening it, and undoes the dismissal.</li><li>Marks the whole feed as read.</li></ul></div>
+        </article>
+    </div>
   </details>
 
   <footer>The <a class="badge" href="https://github.com/hacs/default">HACS</a> label marks the integrations listed in the default HACS catalog; the others are installed as HACS custom repositories. Data last updated on 2026-12-12. Versions and release dates (UTC) come from each repository's latest GitHub release. Fork differences compare the branch shown with the default branch of its upstream.</footer>
