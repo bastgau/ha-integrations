@@ -35,6 +35,11 @@
     }
     .badge { display: inline-block; margin-left: .25rem; padding: 0 .5rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.5; vertical-align: middle; }
     .badge:hover { text-decoration: none; opacity: .85; }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary h2 { display: block; }
+    summary h2::before { content: "\25B8"; display: inline-block; width: 1.25em; color: var(--accent); }
+    details[open] > summary h2::before { content: "\25BE"; }
   </style>
 </head>
 <body>
@@ -59,8 +64,9 @@
       </tbody>
     </table>
 
-  <h2>Forked integrations</h2>
-  <table>
+  <details>
+    <summary><h2>Forked integrations (6)</h2></summary>
+    <table>
       <thead><tr><th>Fork</th><th>Original author</th><th>Upstream</th><th>Branch</th><th>Description</th><th>Differences</th></tr></thead>
       <tbody>
         <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/ha-feedparser">bastgau/ha-feedparser</a></td><td data-label="Original author"><a href="https://github.com/custom-components">Custom components for Home Assistant</a></td><td data-label="Upstream"><a href="https://github.com/custom-components/feedparser">custom-components/feedparser</a></td><td data-label="Branch"><code>develop</code></td><td data-label="Description">Turns RSS and Atom feeds into Home Assistant sensors.</td><td data-label="Differences">Renamed to <code>rss_feedparser</code>. Adds a config flow (one entry per feed), a configurable User-Agent per feed, image parsing from <code>media_content</code>, a feedparser wrapper client and a brand icon.</td></tr>
@@ -71,9 +77,11 @@
         <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-ha-xiaomi-cloud-map-extractor">bastgau/forked-ha-xiaomi-cloud-map-extractor</a></td><td data-label="Original author"><a href="https://github.com/PiotrMachowski">Piotr Machowski</a></td><td data-label="Upstream"><a href="https://github.com/PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor">PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor</a></td><td data-label="Branch"><code>claude/b108gl-path-experiment</code></td><td data-label="Description">Live view of a map for Xiaomi (Roborock/Viomi/Roidmi/Dreame) vacuums, without rooting.</td><td data-label="Differences">Adds support for the <code>xiaomi.vacuum.b108gl</code>: map refresh, vacuum position, cleaning path drawn on the map, current room and charger orientation. Also stops reading timezone files in the event loop and silences a python-miio mapping warning. Built on the upstream <code>dev_extracted_libraries</code> branch.</td></tr>
       </tbody>
     </table>
+  </details>
 
-  <h2>Forked Lovelace cards</h2>
-  <table>
+  <details>
+    <summary><h2>Forked Lovelace cards (4)</h2></summary>
+    <table>
       <thead><tr><th>Fork</th><th>Original author</th><th>Upstream</th><th>Branch</th><th>Description</th><th>Differences</th></tr></thead>
       <tbody>
         <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/forked-freebox-ha-card">bastgau/forked-freebox-ha-card</a></td><td data-label="Original author"><a href="https://github.com/KroFR">KroFR</a></td><td data-label="Upstream"><a href="https://github.com/KroFR/freebox-ha-card">KroFR/freebox-ha-card</a></td><td data-label="Branch"><code>main-forked</code></td><td data-label="Description">Responsive Lovelace card for Freebox, with bandwidth, system, hardware, telephony and device tracking.</td><td data-label="Differences">Adds a Cudy Router card, with <code>device_id</code> based discovery for the <code>cudy_router</code> integration.</td></tr>
@@ -82,6 +90,7 @@
         <tr><td class="title" data-label="Fork"><a href="https://github.com/bastgau/feedparser-rss-news-card">bastgau/feedparser-rss-news-card</a></td><td data-label="Original author"><a href="https://github.com/xorinzor">Jorin Vermeulen</a></td><td data-label="Upstream"><a href="https://github.com/xorinzor/feedparser-rss-news-card">xorinzor/feedparser-rss-news-card</a></td><td data-label="Branch"><code>claude/adoring-brahmagupta-r7kd8v</code></td><td data-label="Description">RSS newsfeed reader card with support for multiple Feedparser sensors.</td><td data-label="Differences">Adds a limit on the description length, a coloured badge per article site, better article image detection, hiding opened articles with an unread counter, oldest-first reading, a configurable fallback image, dismiss and mark-all-as-read buttons with undo, and a French locale.</td></tr>
       </tbody>
     </table>
+  </details>
 
   <footer>The <a class="badge" href="https://github.com/hacs/default">HACS</a> label marks the integrations listed in the default HACS catalog; the others are installed as HACS custom repositories. Data last updated on 2026-12-12. Versions and release dates (UTC) come from each repository's latest GitHub release. Fork differences compare the branch shown with the default branch of its upstream.</footer>
 </body>
