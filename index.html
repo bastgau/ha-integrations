@@ -43,13 +43,11 @@
     td ul { margin: .15rem 0 .5rem; padding-left: 0; list-style: none; }
     td li + li { margin-top: .25rem; }
     td ul:last-child { margin-bottom: 0; }
-    td .cat { display: block; margin-top: .35rem; font-size: .8rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: inherit; }
-    td .cat::before { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-right: .35rem; border-radius: 50%; background: var(--accent); }
+    td .cat { display: block; margin-top: .6rem; font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    td .cat::before { content: "Differences \2022  "; }
     td .cat:first-child { margin-top: 0; }
-      @media (max-width: 48rem) {
+    @media (max-width: 48rem) {
       td[data-label="Differences"]::before { display: none; }
-      td .cat { margin-top: .6rem; font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-      td .cat::before { content: "Differences \2022  "; display: inline; width: auto; height: auto; margin: 0; border-radius: 0; background: none; }
     }
   </style>
 </head>
