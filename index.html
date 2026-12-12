@@ -42,7 +42,9 @@
     details[open] > summary h2::before { content: "\25BE"; }
     td ul { margin: .15rem 0 .5rem; padding-left: 1.1rem; }
     td ul:last-child { margin-bottom: 0; }
-    td .cat { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    td .cat { display: block; margin-top: .35rem; font-size: .95rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: inherit; }
+    td .cat::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: var(--accent); }
+    td .cat:first-child { margin-top: 0; }
   </style>
 </head>
 <body>
